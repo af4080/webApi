@@ -1,0 +1,6 @@
+@hmWevAPI_HostAddress = http://localhost:5276
+
+GET {{hmWevAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
