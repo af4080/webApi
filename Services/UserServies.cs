@@ -4,20 +4,25 @@ using hmWevAPI.Repositories;
 
 namespace hmWevAPI.Services
 {
-    public class UserServies
+    public class UserServies : IUserServies
     {
-        private readonly UserRepository _repository = new();
+        private readonly IUserRepository _repository;
+
+        public UserServies(IUserRepository userRepository)
+        {
+            _repository = userRepository;
+        }
         #region user
 
         //register
         public User? Register(User man)
         {
-           return _repository.Register(man);
+            return _repository.Register(man);
         }
         //get
         public List<User>? GetUsers()
         {
-          return _repository.GetUsers();
+            return _repository.GetUsers();
 
         }
 

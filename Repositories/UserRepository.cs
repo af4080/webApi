@@ -3,19 +3,25 @@ using hmWevAPI.Models;
 
 namespace hmWevAPI.Repositories
 {
-    public class UserRepository
+    public class UserRepository : IUserRepository
     {
-        BigByteContext context = ContextFactory.CreateContext();
+        //BigByteContext context = ContextFactory.CreateContext();
+        private readonly BigByteContext _context;
+        public UserRepository(BigByteContext context)
+        {
+            _context = context;
+        }
+
 
         #region User
         //register
         public User? Register(User man)
         {
-            var a=context.User.Add(man);
+            var a = _context.User.Add(man);
             if (a != null)
             {
 
-                context.SaveChanges();
+                _context.SaveChanges();
                 return man;
             }
             return null;
@@ -24,10 +30,10 @@ namespace hmWevAPI.Repositories
         //get
         public List<User>? GetUsers()
         {
-            var check = context.User.ToList();
+            var check = _context.User.ToList();
             if (check != null)
             {
-               return check;
+                return check;
             }
             return null;
 

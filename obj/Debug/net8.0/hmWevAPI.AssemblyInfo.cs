@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("hmWevAPI")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e7eb5c4658ac7202a61d6f0a8091e728777bee4b")]
 [assembly: System.Reflection.AssemblyProductAttribute("hmWevAPI")]
 [assembly: System.Reflection.AssemblyTitleAttribute("hmWevAPI")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

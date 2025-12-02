@@ -8,9 +8,15 @@ using static hmWevAPI.DTO.ProudctsDto;
 
 namespace hmWevAPI.Repositories
 {
-    public class ProudctRepository
+    public class ProudctRepository : IProudctRepository
     {
-        BigByteContext context = ContextFactory.CreateContext();
+        //BigByteContext context = ContextFactory.CreateContext();
+        private readonly BigByteContext _context;
+        public ProudctRepository(BigByteContext context)
+        {
+            _context = context;
+        }
+
 
 
         #region  crud
@@ -18,41 +24,41 @@ namespace hmWevAPI.Repositories
         //dto
         public List<ProudctCategoryDto> GetProudctCategoryDtoWithCategory()
         {
-            var prod = context.Proudct.Where(p => !p.IsDeleted).Select((p => new ProudctCategoryDto
+            var prod = _context.Proudct.Where(p => !p.IsDeleted).Select((p => new ProudctCategoryDto
             { Description = p.Description, Name = p.Name, Price = p.Price, Picture = p.Picture, Category = p.category.Name })).ToList();
             return prod;
         }
         //dto
         public ProudctCategoryDto? GetProudctById(int id)
         {
-            var prod = context.Proudct.Where(p => p.Id == id && p.IsDeleted==false).Select((p => new ProudctCategoryDto
+            var prod = _context.Proudct.Where(p => p.Id == id && p.IsDeleted == false).Select((p => new ProudctCategoryDto
             { Description = p.Description, Name = p.Name, Price = p.Price, Picture = p.Picture, Category = p.category.Name })).ToList();
-            if(prod.Count>0)
+            if (prod.Count > 0)
             {
                 return prod[0];
             }
             else
-               return null;
+                return null;
 
 
         }
- 
+
         //delete
         public bool delProd(int id)
         {
-            var a = context.Proudct.FirstOrDefault(p => p.Id == id);
+            var a = _context.Proudct.FirstOrDefault(p => p.Id == id);
             if (a != null)
             {
                 a.IsDeleted = true;
-                context.SaveChanges();
+                _context.SaveChanges();
                 return true;
             }
             return false;
         }
 
-   
 
-       //post
+
+        //post
         //proc
         public int CreateProudctsWithProc(CreateProdDto proudcts)
         {
@@ -72,7 +78,7 @@ namespace hmWevAPI.Repositories
                 new SqlParameter("@IsDeleted",false),
                 outputParm
             };
-            context.Database.ExecuteSqlRaw(
+            _context.Database.ExecuteSqlRaw(
                 "EXEC CreateProducts_Proc @Name,@Description,@Price,@Picture,@CategoryId,@IsDeleted,@lastId OUTPUT",
                 parmeters
                 );
@@ -80,7 +86,7 @@ namespace hmWevAPI.Repositories
             return lastid;
 
         }
- 
+
         #endregion
 
 
@@ -88,7 +94,7 @@ namespace hmWevAPI.Repositories
         //get
         public List<Proudct> GetProuduct(string id)
         {
-            var proudctTags = context.Proudct
+            var proudctTags = _context.Proudct
                  .Include(x => x.category)
                  .Where(p => p.category.Id == int.Parse(id) && !p.IsDeleted).ToList();
 
@@ -98,14 +104,14 @@ namespace hmWevAPI.Repositories
 
         public List<Proudct> GetProudctByName()
         {
-            return context.Proudct.Include(p => p.category.Kind).OrderBy(c => c.Name).Where(p => !p.IsDeleted).ToList();
+            return _context.Proudct.Include(p => p.category.Kind).OrderBy(c => c.Name).Where(p => !p.IsDeleted).ToList();
 
         }
 
         //dto
         public List<ReadProudctDto> GetReadProudctDtoByName()
         {
-            var prod = context.Proudct.Include(p => p.category.Kind).OrderBy(c => c.Name).Where(p => !p.IsDeleted).Select((p => new ReadProudctDto
+            var prod = _context.Proudct.Include(p => p.category.Kind).OrderBy(c => c.Name).Where(p => !p.IsDeleted).Select((p => new ReadProudctDto
             { Description = p.Description, Name = p.Name, Price = p.Price, Picture = p.Picture })
                 ).ToList();
             return prod;
@@ -113,7 +119,7 @@ namespace hmWevAPI.Repositories
         }
         public List<Proudct> GetProuductWithCategory()
         {
-            return context.Proudct.Include(p => p.category.Kind).Where(p => !p.IsDeleted).ToList();
+            return _context.Proudct.Include(p => p.category.Kind).Where(p => !p.IsDeleted).ToList();
         }
         //post
         //dto
@@ -127,24 +133,24 @@ namespace hmWevAPI.Repositories
                     Name = proudcts[i].Name,
                     Price = proudcts[i].Price,
                     Description = proudcts[i].Description,
-                    category = context.Category.FirstOrDefault(p => p.Id == proudcts[i].CategoryId)
+                    category = _context.Category.FirstOrDefault(p => p.Id == proudcts[i].CategoryId)
                 });
 
             }
 
-            context.Proudct.AddRange(newProudcts);
-            context.SaveChanges();
+            _context.Proudct.AddRange(newProudcts);
+            _context.SaveChanges();
         }
         //post
         public void createProds(List<Proudct> proudcts)
         {
-            context.Proudct.AddRange(proudcts);
-            context.SaveChanges();
+            _context.Proudct.AddRange(proudcts);
+            _context.SaveChanges();
         }
         //get
         public List<ReadProudctDto> GetProuductdto()
         {
-            var prod = context.Proudct.Where(p => !p.IsDeleted).Select(p => new ReadProudctDto
+            var prod = _context.Proudct.Where(p => !p.IsDeleted).Select(p => new ReadProudctDto
             { Description = p.Description, Name = p.Name, Price = p.Price, Picture = p.Picture }).ToList();
             return prod;
         }
@@ -152,7 +158,7 @@ namespace hmWevAPI.Repositories
         //tran
         public bool CreateProudcts(List<CreateProdDto> proudcts)
         {
-            using var transaction = context.Database.BeginTransaction();
+            using var transaction = _context.Database.BeginTransaction();
 
             try
             {
@@ -176,7 +182,7 @@ namespace hmWevAPI.Repositories
                         new SqlParameter("@IsDeleted",false),
                 outputParm
             };
-                    context.Database.ExecuteSqlRaw(
+                    _context.Database.ExecuteSqlRaw(
                         "EXEC CreateProudcts_proc @Name,@Description,@Price,@Picture,@CategoryId,@IsDeleted,@lastId OUTPUT",
                         parmeters
                         );

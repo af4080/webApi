@@ -9,7 +9,12 @@ namespace hmWevAPI.Controllers
     [ApiController]
     public class UsersController : ControllerBase
     {
-      private readonly UserServies _userServies=new();
+      private readonly IUserServies _userServies;
+
+        public UsersController(IUserServies userServies)
+        {
+            _userServies = userServies;
+        }
 
         [HttpGet]
         public IActionResult getUsers()

@@ -6,9 +6,13 @@ using static hmWevAPI.DTO.ProudctsDto;
 
 namespace hmWevAPI.Services
 {
-    public class ProudctService
+    public class ProudctService : IProudctService
     {
-
+        private readonly IProudctRepository _repository;
+        public ProudctService(IProudctRepository proudctRepository)
+        {
+           _repository = proudctRepository; 
+        }
         #region CRUD
         //dto
         //get
@@ -44,7 +48,7 @@ namespace hmWevAPI.Services
         #region extre
 
 
-        private readonly ProudctRepository _repository = new();
+      
         //dto
         public List<ReadProudctDto> GetProuductdto()
         {

@@ -11,7 +11,12 @@ namespace hmWevAPI.Controllers
     public class ProudctController : ControllerBase
 
     {
-        private readonly ProudctService _proudctService = new();
+        private readonly IProudctService _proudctService;
+
+        public ProudctController(IProudctService proudctService)
+        {
+             _proudctService = proudctService;   
+        }
         #region crud
         //get
         [HttpGet]

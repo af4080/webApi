@@ -3,9 +3,13 @@ using hmWevAPI.Repositories;
 
 namespace hmWevAPI.Services
 {
-    public class BasketService
+    public class BasketService : IBasketService
     {
-        private readonly BasketRepository _repository = new();
+        private readonly IBasketRepository _repository;
+        public BasketService(IBasketRepository repository)
+        {
+            _repository = repository;
+        }
         #region crud
         //getALL
         public List<Basket> GetOrders()
@@ -16,19 +20,19 @@ namespace hmWevAPI.Services
         //post
         public bool CreateOrder(Basket basket)
         {
-           return _repository.CreateOrder(basket);
+            return _repository.CreateOrder(basket);
 
         }
         //get 
         public List<Basket> GetMyBasket(int IdUser)
         {
-           return _repository.GetMyBasket(IdUser);
+            return _repository.GetMyBasket(IdUser);
         }
 
         //getbyid
         public Basket? GetProudctById(int id)
         {
-           return _repository.GetProudctById(id);
+            return _repository.GetProudctById(id);
 
 
         }

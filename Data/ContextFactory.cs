@@ -4,7 +4,7 @@ namespace hmWevAPI.Data
 {
     public class ContextFactory
     {
-        private const string ConnectionString= "Server=DESKTOP-SVITPH4;DataBase=329228977_bigByte;Integrated Security=SSPI;" +
+        private const string ConnectionString= "Server=srv2\\pupils;DataBase=329228977_bigByte1;Integrated Security=SSPI;" +
             "Persist Security Info=False;TrustServerCertificate=True";
 
         public static BigByteContext CreateContext()

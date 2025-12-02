@@ -6,34 +6,39 @@ using static hmWevAPI.DTO.ProudctsDto;
 
 namespace hmWevAPI.Repositories
 {
-    public class BasketRepository
+    public class BasketRepository : IBasketRepository
     {
-        BigByteContext context = ContextFactory.CreateContext();
+        //BigByteContext context = ContextFactory.CreateContext();
+        private readonly BigByteContext _context;
+        public BasketRepository(BigByteContext context)
+        {
+            _context = context;
+        }
 
 
 
 
 
         #region  crud
-      //getALL
+        //getALL
         public List<Basket> GetOrders()
         {
-            var orders = context.Basket.Include(o =>
+            var orders = _context.Basket.Include(o =>
              o.proudcts).Include(u => u.user).ToList();
             return orders;
         }
         //get 
         public List<Basket> GetMyBasket(int IdUser)
         {
-            var orders = context.Basket.Include(o =>
-             o.proudcts).Include(u => u.user).Where(u=>u.user.Id==IdUser).ToList();
+            var orders = _context.Basket.Include(o =>
+             o.proudcts).Include(u => u.user).Where(u => u.user.Id == IdUser).ToList();
             return orders;
         }
 
         //getbyid
         public Basket? GetProudctById(int id)
         {
-            var order = context.Basket.FirstOrDefault(p => p.Id == id);
+            var order = _context.Basket.FirstOrDefault(p => p.Id == id);
 
             return order;
 
@@ -42,16 +47,16 @@ namespace hmWevAPI.Repositories
         //post
         public bool CreateOrder(Basket basket)
         {
-            var order = context.Basket.Add(basket);
+            var order = _context.Basket.Add(basket);
             if (order != null)
             {
 
-                context.SaveChanges();
+                _context.SaveChanges();
                 return true;
             }
             return false;
-           
-            
+
+
         }
 
         ////delete
@@ -59,7 +64,7 @@ namespace hmWevAPI.Repositories
 
 
 
-     
+
 
         #endregion
 
